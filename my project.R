@@ -231,6 +231,39 @@ mutate(car = cumsum(ifelse(is.na(ar), 0, ar))
        )
        
        stat_summary
+        ev2014 <- ev2014 %>%
+         mutate(period = case_when(
+           rel_day < 0 ~ "Pre-Election",
+           rel_day == 0 ~ "Result Day",
+           rel_day > 0 ~ "Post-Election"
+         ),
+         year = "2014")
+       
+       ev2019 <- ev2019 %>%
+         mutate(period = case_when(
+           rel_day < 0 ~ "Pre-Election",
+           rel_day == 0 ~ "Result Day",
+           rel_day > 0 ~ "Post-Election"
+         ),
+         year = "2019")
+       
+       # Combine both years
+       ev_all <- bind_rows(ev2014, ev2019)
+       
+       # Create box plot
+       ggplot(ev_all, aes(x = period, y = turnover_ratio, fill = year)) +
+         geom_boxplot(alpha = 0.7, outlier.shape = 16, outlier.size = 2) +
+         labs(
+           title = "Turnover Ratio across Election Periods",
+           x = "Election Period",
+           y = "Turnover Ratio"
+         ) +
+         scale_fill_manual(values = c("2014" = "firebrick", "2019" = "steelblue")) +
+         theme_minimal(base_size = 13) +
+         theme(
+           plot.title = element_text(hjust = 0.5),
+           legend.title = element_blank()
+         )
        
        # regression of daily return on being in an election period
        model1 <- lm(ret ~ election_period, data = df)
@@ -254,4 +287,5 @@ mutate(car = cumsum(ifelse(is.na(ar), 0, ar))
 library(car)
        linearHypothesis(model_both, "election2014 = election2019", vcov = sandwich::vcovHC(model_both, type = "HC1"))
        
+
        
