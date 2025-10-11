@@ -52,12 +52,14 @@ Model:
 
 ret ~ election2014 + election2019 + lag(ret,1) + vol_30 + turnover_ratio
 
-Variable        	Coefficient    	Significance
-Election 2014    	+0.0021        	Not sig.
-Election 2019   	-0.0006       	Not sig.
-Lag(Return)     	+0.0838	        Sig. (p<0.01)
-Volatility (30d) 	+0.1432	        Not sig.
-Turnover Ratio	  +0.0005       	Not sig.
+| Variable         | Coefficient | Significance      |
+| ---------------- | ----------- | ----------------- |
+| Election 2014    | +0.0021     | Not sig.          |
+| Election 2019    | -0.0006     | Not sig.          |
+| Lag(Return)      | +0.0838     | **Sig. (p<0.01)** |
+| Volatility (30d) | +0.1432     | Not sig.          |
+| Turnover Ratio   | +0.0005     | Not sig.          |
+
 
 ➡️ Neither 2014 nor 2019 elections had a statistically significant effect on daily returns after controlling for volatility and turnover.
 ➡️ Lagged returns were significant → markets show short-term autocorrelation.
